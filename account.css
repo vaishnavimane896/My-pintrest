@@ -1,0 +1,222 @@
+/* --- Global Resets & Base Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f7f7f7;
+    color: #111111;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px; /* Rounded corners for pins */
+}
+
+/* --- Top Navigation Bar --- */
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+}
+
+nav a {
+    padding: 8px 15px;
+    margin-right: 5px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+nav a.active {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.search-bar {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    background-color: #efefef;
+    border-radius: 25px;
+    padding: 5px 15px;
+    margin-left: 15px;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    padding: 5px 0;
+    outline: none;
+    font-size: 16px;
+}
+
+.plus-icon {
+    font-size: 24px;
+    font-weight: 300;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+/* --- Main Content --- */
+.content {
+    padding: 20px 15px;
+    padding-bottom: 80px; /* Space for bottom nav */
+}
+
+h2 {
+    margin: 25px 0 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Board Suggestions (Standard Grid) */
+.suggestions-grid {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.board-card {
+    min-width: 150px;
+    max-width: 180px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.board-card img {
+    height: 100px;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.card-info {
+    padding: 10px;
+}
+
+.card-info p {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.card-info span {
+    color: #767676;
+    font-size: 12px;
+}
+
+.create-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+
+/* Your Saved Pins (Pinterest/Masonry Style) */
+.pin-grid {
+    /* Use CSS Multi-column for the masonry effect */
+    column-count: 2; /* 2 columns on small screens */
+    column-gap: 10px;
+    width: 100%;
+}
+
+@media (min-width: 600px) {
+    .pin-grid {
+        column-count: 3; /* 3 columns on medium screens */
+    }
+}
+
+@media (min-width: 1024px) {
+    .pin-grid {
+        column-count: 4; /* 4 columns on large screens */
+    }
+}
+
+.pin-card {
+    /* Required to prevent items from being broken across columns */
+    break-inside: avoid;
+    margin-bottom: 10px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* --- Bottom Navigation Bar (Mobile Style) --- */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #ffffff;
+    border-top: 1px solid #eeeeee;
+    z-index: 1000;
+}
+
+.bottom-nav a {
+    font-size: 24px;
+    padding: 5px 15px;
+    border-radius: 50%;
+}
+
+.bottom-nav a.active {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.bottom-nav .plus-circle {
+    font-size: 30px;
+    font-weight: 300;
+    background-color: #e60023; /* Pinterest Red */
+    color: white;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}

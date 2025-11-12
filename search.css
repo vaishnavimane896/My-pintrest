@@ -1,0 +1,277 @@
+/* Basic Reset and Variables */
+:root {
+    --text-light: #fff;
+    --text-dark: #000;
+    --bg-dark: #121212; /* Simulating the app's dark background */
+    --primary-red: #cc0000;
+    --search-bg: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+}
+
+/* --- 1. Top Bar/Search --- */
+.top-bar {
+    padding: 10px 15px;
+    background-color: var(--bg-dark);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: var(--text-light); /* White background for search input */
+    border-radius: 20px;
+    padding: 8px 15px;
+}
+
+.search-container input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0 10px;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+.search-container .fas {
+    color: #888;
+    font-size: 18px;
+}
+
+/* --- 2. Content Sections --- */
+.content {
+    padding-bottom: 50px; /* Space for the bottom navigation (not included in HTML) */
+}
+
+/* Hero Banner Styling */
+.hero-banner {
+    height: 350px;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s'); /* Placeholder for the image */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 20px;
+    /* Adding a gradient to make text stand out over the image */
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); 
+    width: 100%;
+}
+
+.hero-banner .title {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.hero-banner h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.dots-indicator {
+    display: flex;
+    justify-content: center;
+    padding-top: 5px;
+    position: absolute;
+    top: 10px; /* Position indicators at the top */
+    width: 100%;
+    left: 0;
+}
+
+.dot {
+    height: 6px;
+    width: 6px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    margin: 0 4px;
+}
+
+.dot.active {
+    background-color: var(--text-light);
+}
+
+/* --- 3. Horizontal Scroll Section --- */
+.horizontal-scroll-section {
+    padding: 0 0 20px 15px;
+    overflow-x: hidden;
+}
+
+.horizontal-scroll-section h3 {
+    font-size: 14px;
+    opacity: 0.7;
+    font-weight: normal;
+}
+
+.horizontal-scroll-section h4 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.scroll-wrapper {
+    display: flex;
+    overflow-x: scroll; /* Allows for horizontal scrolling */
+    gap: 10px; /* Space between cards */
+    padding-right: 15px; /* Ensures last card isn't against the edge */
+}
+
+.card {
+    flex-shrink: 0; /* Prevents cards from shrinking */
+    width: 180px;
+}
+
+.card-image {
+    height: 120px;
+    border-radius: 8px;
+    background-color: #555; /* Placeholder color */
+    margin-bottom: 5px;
+    background-size: cover;
+    background-position: center;
+}
+
+.pink-wall-art {
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s');
+}
+
+.yosemite-view {
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s');
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.card-subtitle {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* --- 4. Grid Sections (Tattoo/Mehndi) --- */
+.grid-section {
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.section-header h3 {
+    font-size: 14px;
+    opacity: 0.7;
+    font-weight: normal;
+}
+
+.section-header h4 {
+    font-size: 20px;
+    margin-left: 5px;
+    flex-grow: 1;
+}
+
+.search-icon {
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+.image-grid {
+    display: grid;
+    gap: 5px;
+}
+
+/* Tattoo Grid - Custom 4-column layout */
+.four-column {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: auto;
+}
+
+.grid-item {
+    background-color: #333; /* Placeholder color for images */
+    border-radius: 8px;
+}
+
+/* Specific item sizing based on the image (using grid-span) */
+.four-column .tall-image {
+    height: 250px;
+}
+
+.four-column .small-image {
+    height: 120px;
+}
+
+/* Layout adjustments to mimic the image's "masonry" look */
+.four-column .grid-item:nth-child(1) {
+    grid-column: 1 / span 2; /* First image spans 2 columns */
+    grid-row: 1 / span 2;   /* Spans two row "slots" to be tall */
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s');
+    background-size: cover;
+}
+
+.four-column .grid-item:nth-child(2) {
+    grid-column: 3 / span 1;
+    grid-row: 1 / span 1;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s');
+    background-size: cover;
+}
+
+.four-column .grid-item:nth-child(3) {
+    grid-column: 4 / span 1;
+    grid-row: 1 / span 2;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s');
+    background-size: cover;
+}
+
+.four-column .grid-item:nth-child(4) {
+    grid-column: 3 / span 1;
+    grid-row: 2 / span 1;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s');
+    background-size: cover;
+}
+
+
+/* Mehndi Grid - Simple 5-column layout */
+.five-column {
+    grid-template-columns: repeat(5, 1fr);
+    /* For a mobile screen, make them roughly square */
+    grid-auto-rows: 100px; 
+}
+
+.five-column .grid-item {
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s');
+    background-size: cover;
+}
+
+.five-column .grid-item:nth-child(2) {
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s');
+}
+
+.five-column .grid-item:nth-child(5) {
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS977Hmtw-PyCNaHqQIZH7pwvyf00c559u_Kw&s');
+    height: 120px;
+    border-radius: 8px;
+    background-color: #555; /* Placeholder color */
+    margin-bottom: 5px;
+    background-size: cover;
+   
+
+}

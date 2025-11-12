@@ -1,0 +1,102 @@
+body {
+    /* Set dark background and light text */
+    background-color: #000000;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px; /* Padding for the entire screen area */
+}
+
+/* Main Container */
+.inbox-container {
+    max-width: 600px; /* Max width for a typical phone screen view */
+    margin: 0 auto;
+}
+
+/* Header (Inbox + Edit Icon) */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.edit-icon {
+    font-size: 20px;
+    color: #ffffff;
+}
+
+/* Connect Prompt Area */
+.connect-prompt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #1a1a1a; /* Subtle divider */
+    margin-bottom: 20px;
+}
+
+.connect-prompt p {
+    color: #a0a0a0; /* Lighter text color */
+    margin: 0;
+    font-size: 16px;
+}
+
+.lt-icon {
+    /* Simple placeholder for the small icon next to "Connect..." */
+    color: #000;
+    background-color: #e0e0e0;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Updates Section Title */
+.section-title {
+    font-size: 18px;
+    font-weight: 600; /* Semi-bold */
+    margin: 0 0 15px 0;
+}
+
+/* Update List Items */
+.update-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    gap: 15px;
+}
+
+.thumbnail {
+    /* Style for the small image thumbnails */
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 4px; /* Slightly rounded corners */
+    background-color: #333; /* Placeholder color for images */
+}
+
+.update-text {
+    flex-grow: 1; /* Allows the text to take up most of the space */
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+.timestamp {
+    color: #888888;
+    font-size: 14px;
+    margin-left: auto; /* Pushes the timestamp to the right */
+}
+
+.more-options {
+    color: #888888;
+    font-size: 18px;
+    font-weight: bold;
+    padding-left: 10px;
+}

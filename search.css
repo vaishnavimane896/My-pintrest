@@ -136,6 +136,10 @@ body {
 .card {
     flex-shrink: 0; /* Prevents cards from shrinking */
     width: 180px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 5px;
 }
 
 .card-image {
@@ -169,8 +173,20 @@ body {
 .grid-section {
     padding: 15px;
     margin-bottom: 20px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 5px;
 }
-
+/* --- 4. Grid Sections (Tattoo/Mehndi) --- */
+.grid-section1 {
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
 .section-header {
     display: flex;
     align-items: center;
@@ -274,4 +290,52 @@ body {
     background-size: cover;
    
 
+}
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #262723;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+  padding: 10px;
+  gap: 10px;
+}
+
+.nav-item {
+  color: white;
+  font-size: 24px;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: #bbb;
+}
+
+.add i {
+  font-size: 28px;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  height: 8px;
+  width: 8px;
+  background-color: red;
+  border-radius: 50%;
+}
+@media( maxwidth:550px)
+{
+  .gallery{
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .card{
+    width: 100px;
+    
+  }
 }

@@ -21,14 +21,13 @@ header h2 {
 }
 
 .gallery {
-  display: grid;
+
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 70px;
 }
 .card {
   background: #111;
   border-radius: 12px;
-  overflow: hidden;
   position: relative;
 }
 
@@ -80,4 +79,15 @@ header h2 {
   width: 8px;
   background-color: red;
   border-radius: 50%;
+}
+@media( maxwidth:550px)
+{
+  .gallery{
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .card{
+    width: 100px;
+    
+  }
 }

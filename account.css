@@ -220,3 +220,52 @@ h2 {
     align-items: center;
     border-radius: 50%;
 }
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #262723;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+  padding: 10px;
+  gap: 10px;
+}
+
+.nav-item {
+  color: white;
+  font-size: 24px;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: #bbb;
+}
+
+.add i {
+  font-size: 28px;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  height: 8px;
+  width: 8px;
+  background-color: red;
+  border-radius: 50%;
+}
+@media( maxwidth:550px)
+{
+  .gallery{
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .card{
+    width: 100px;
+    
+  }
+}

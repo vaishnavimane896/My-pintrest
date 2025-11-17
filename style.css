@@ -21,11 +21,16 @@ header h2 {
 }
 
 .gallery {
-
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 70px;
+  display: flex;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 5%;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    align-items: flex-start;
 }
 .card {
+  width: 30%;
   background: #111;
   border-radius: 12px;
   position: relative;
@@ -80,14 +85,32 @@ header h2 {
   background-color: red;
   border-radius: 50%;
 }
-@media( maxwidth:550px)
-{
-  .gallery{
+
+.bottom-nav{
+width: 80vw;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 25px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 33%), rgb(255 255 255 / 32%));
+    border-radius: 999px;
+    padding: 10px 16px;
     display: flex;
-    flex-wrap: wrap;
-  }
-  .card{
-    width: 100px;
-    
-  }
+    /* gap: 18px; */
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(3, 6, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    z-index: 40;
+    justify-content: space-around;
+}
+.bottom-nav a{color:var(--muted); text-decoration:none; font-size:18px}
+.bottom-nav a.active{color:var(--accent)}
+
+
+
+@media (max-width:450px) {
+.card {
+  width: 45%;
+}
 }

@@ -19,7 +19,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     ).join("");
     // second section 
     const pinGrid = document.querySelector(".pin-grid");
-    const res2 = await fetch(`https://api.unsplash.com/search/photos?query=saree&per_page=12&client_id=${api_key}`);
+    const res2 = await fetch(`https://api.unsplash.com/search/photos?query=car&per_page=12&client_id=${api_key}`);
     const data2 = await res2.json();
     pinGrid.innerHTML = data2.results.map(
         img => `
